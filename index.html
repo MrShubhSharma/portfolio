@@ -6,20 +6,59 @@
 <meta name="description" content="Shubh Sharma is a Python backend engineer building production APIs, compliance systems, and data pipelines.">
 <title>Shubh Sharma | Python Backend Engineer</title>
 <link rel="stylesheet" href="styles.css">
+<style>
+:root {
+  color-scheme: dark;
+  --paper: #10151d;
+  --ink: #f1f5f2;
+  --muted: #bac7c5;
+  --line: #35434a;
+  --accent: #a6f4c5;
+  --olive: #a6f4c5;
+}
+body {
+  background: radial-gradient(ellipse at 88% 9%, #183542, transparent 36rem), var(--paper);
+}
+.hero h1 { font-size: clamp(4rem, 10vw, 9rem); }
+.portrait { border-radius: 1.35rem; padding: .4rem; background: linear-gradient(140deg, #a6f4c5, #375574 65%, #182c35); }
+.portrait img { border-radius: 1.05rem; filter: none; }
+.nav-contact, .button { border-radius: .5rem; }
+.button { background: var(--accent); color: #10151d; }
+.button:hover { background: #d1ffe1; }
+.stats, footer { background: #0b1017; color: var(--ink); }
+.experience { background: #141d25; }
+.featured { background: linear-gradient(140deg, #1b3034, #142129 65%); border: 1px solid #3c5f62; border-radius: 1.2rem; }
+.result { border-color: #4a6970; }
+.tags { color: #b0e8ce; }
+.scout-details { grid-column: 1 / -1; }
+.pipeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; padding: 0; margin: 0 0 1.5rem; list-style: none; }
+.pipeline li { border: 1px solid #416369; padding: .85rem; border-radius: .55rem; background: #121e27; font-weight: 650; }
+.pipeline small { display: block; margin-top: .25rem; color: var(--muted); font-weight: 400; }
+details { border-top: 1px solid #416369; padding: .85rem 0; }
+details p { color: var(--muted); margin: .75rem 0 0; max-width: 72ch; }
+summary { cursor: pointer; font-weight: 650; }
+summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.projects { gap: .85rem; border: 0; margin-top: 1rem; }
+.projects article, .projects article:first-child { padding: 1.35rem; border: 1px solid var(--line); border-radius: .85rem; background: #161f28; }
+a:focus-visible { outline-color: var(--accent); }
+@media (max-width: 520px) {
+  .pipeline { grid-template-columns: 1fr; }
+}
+</style>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
-<a href="#" class="brand" aria-label="Shubh Sharma home">SS<span>.</span></a>
+<a href="#top" class="brand" aria-label="Shubh Sharma home">SS<span>.</span></a>
 <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact" class="nav-contact">Contact ↗</a></nav>
 </header>
 <main id="main">
 <section class="hero wrap" aria-labelledby="name">
 <div class="hero-copy">
-<p class="eyebrow">Python Backend Engineer</p>
+<p class="eyebrow">Python Backend Engineer · APIs &amp; Data Platforms</p>
 <h1 id="name">Shubh<br>Sharma<span>.</span></h1>
-<p class="intro">I build production APIs and data pipelines for compliance monitoring, network operations, and workflow automation.</p>
-<div class="actions"><a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="arrow-link" href="https://github.com/MrShubhSharma">GitHub ↗</a></div>
+<p class="intro">I build Python APIs and data pipelines. On SCOUT, I helped cut production rules validation from two hours to four minutes.</p>
+<div class="actions"><a class="button" href="#scout">Explore the SCOUT case study <span aria-hidden="true">↓</span></a><a class="arrow-link" href="https://github.com/MrShubhSharma">GitHub ↗</a></div>
 </div>
 <figure class="portrait"><img src="assets/shubh-sharma.webp" alt="Portrait of Shubh Sharma" width="1024" height="1536" fetchpriority="high"></figure>
 </section>
@@ -30,9 +69,18 @@
 </div></section>
 <section class="section wrap" id="work" aria-labelledby="work-title">
 <h2 id="work-title">Selected projects<span>.</span></h2>
-<article class="featured">
+<article class="featured" id="scout">
 <div><p class="eyebrow">Financial compliance · Deloitte</p><h3>SCOUT</h3><p>Optimized rules validation through SQL tuning, indexing, batching, and algorithm changes. Maintained Airflow ingestion workflows and helped migrate backend services from GCP to on-premises infrastructure.</p><p class="tags">Python / FastAPI / PostgreSQL / Airflow / GCP</p></div>
 <div class="result"><strong>96.7%</strong><span>reduction in validation runtime</span></div>
+<div class="scout-details">
+<ol class="pipeline" aria-label="Simplified SCOUT processing flow">
+<li>Ingest records <small>Apache Airflow</small></li>
+<li>Validate rules <small>Python + SQL</small></li>
+<li>Support monitoring <small>Compliance workflows</small></li>
+</ol>
+<details><summary>How I cut validation runtime</summary><p>I tuned SQL queries and indexes, batched processing, and replaced nested loops in the validation logic. The production run dropped from 120 minutes to 4 minutes.</p></details>
+<details><summary>How I modernized ingestion</summary><p>I upgraded Airflow from 2.2 to 3.1, revised ingestion DAGs, and introduced twice-daily scheduling. The workflows supported approximately one million raw records per day.</p></details>
+</div>
 </article>
 <div class="projects">
 <article><p class="eyebrow">Telecom · CloudCatch</p><h3>FSN Network Monitoring</h3><p>Built REST APIs to identify tower failures, locate faults, and help operations teams notify field engineers. Integrated services with GIS-based network visualizations.</p><p class="tags">Python / FastAPI / Jenkins</p></article>
